@@ -240,7 +240,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
    {l:'Replay intro',act:'replay'}
   ];
   var N=DATA.length,VERSION='<h2>Version</h2><p>Portfolio 1.0 · 2026</p><p>Built with plain HTML, CSS and JavaScript. A fan tribute to the PlayStation 2 start-up and browser screens.</p>';
-  var sel=0,opened=false,muted=false,ctx=null,files={},amb=null,boot=null,logo=null,logoT=0,LOGO_AT=13800;
+  var sel=0,opened=false,muted=false,ctx=null,files={},amb=null,boot=null,logo=null,logoT=0,LOGO_AT=13390;/* logo fades in at 79% of the 17.04s intro (13.46s); the mp3 has ~70ms of leading silence */
 
   function active(){return intro.classList.contains('done')}
 
@@ -258,7 +258,23 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
     if(!ctx){try{var C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C()}catch(e){}}
     if(active())startAmb();
   }
-  function startAmb(){if(amb&&!amb.bad&&!muted){var p=amb.play();if(p&&p.catch)p.catch(function(){})}}
+  var ambFade=0,AMB_FADE=4000;/* ambience fade-in length in ms */
+  function fadeAmb(){
+    cancelAnimationFrame(ambFade);
+    var t0=performance.now();amb.volume=0;
+    (function step(now){
+      var k=Math.min(1,(now-t0)/AMB_FADE);
+      amb.volume=VOL.ambience*k*k;
+      if(k<1)ambFade=requestAnimationFrame(step);
+    })(t0);
+  }
+  function startAmb(){
+    if(!amb||amb.bad||muted)return;
+    var fresh=amb.paused;if(fresh)amb.volume=0;
+    var p=amb.play();
+    if(p&&p.then)p.then(function(){if(fresh)fadeAmb()}).catch(function(){});
+    else if(fresh)fadeAmb();
+  }
   ['pointerdown','keydown'].forEach(function(ev){window.addEventListener(ev,unlock)});
   function applyMute(){
     muteBtn.textContent=muted?'Sound off':'Sound on';muteBtn.setAttribute('aria-pressed',muted);
@@ -313,7 +329,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
 
   window.onIntroStart=function(){
     panel.classList.remove('open');opened=false;hint();
-    if(amb)amb.pause();
+    cancelAnimationFrame(ambFade);if(amb)amb.pause();
     var t0=Date.now();clearTimeout(logoT);if(logo){logo.pause();try{logo.currentTime=0}catch(e){}}
     logoT=setTimeout(function(){if(logo&&!logo.bad&&intro.classList.contains('play')){try{logo.currentTime=0;logo.play().catch(function(){})}catch(e){}}},LOGO_AT);
     if(boot&&!boot.bad){try{boot.currentTime=0;var p=boot.play();if(p&&p.catch)p.catch(function(){
