@@ -72,7 +72,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 #intro{overflow:hidden}
 #intro .screen{filter:blur(.7px) saturate(.85) contrast(1.06)}
 #intro:before{content:"";position:absolute;inset:0;z-index:260;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7) 100%)}
-#intro:after{content:"";position:absolute;inset:-50%;z-index:261;pointer-events:none;opacity:.17;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .45s steps(4) infinite}
+#intro:after{content:"";position:absolute;inset:-50%;z-index:261;pointer-events:none;opacity:.17;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px,320px;animation:grain .45s steps(4) infinite}
 #intro.done:after,#intro.done .screen:before,#intro.done .screen:after{animation-play-state:paused}
 .screen:before{content:"";position:absolute;left:0;right:0;height:18%;top:-20%;z-index:235;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(180,200,255,.06),transparent);animation:iroll 6s linear infinite}
 .screen:after{content:"";position:absolute;inset:0;z-index:240;pointer-events:none;background:#000;opacity:0;animation:iflick 2.7s infinite}
@@ -94,8 +94,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 .play .copyright{animation:copyright var(--d) linear infinite}
 .branding{filter:none;-webkit-text-stroke:0;text-shadow:none;color:#fff}
 #intro.play .screen{animation:ifilt var(--d) infinite}
-#intro.play:before,#intro.play:after,#intro.play .haze,#intro.play .screen:before,#intro.play .screen:after{animation-name:ivis}
-#intro.play:after{animation:grain .45s steps(4) infinite,ivis var(--d) infinite}
+#intro.play:before,#intro.play .haze,#intro.play .screen:before,#intro.play .screen:after{animation-name:ivis}
+#intro.play:after{animation:grain .45s steps(4) infinite,igr var(--d) infinite}
 #intro.play:before{animation:ivis var(--d) infinite}
 #intro.play .haze{animation:ihaze 4.3s ease-in-out infinite,ivis var(--d) infinite}
 #intro.play .screen:before{animation:iroll 6s linear infinite,ivis var(--d) infinite}
@@ -111,6 +111,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 .titles{position:absolute;inset:0;z-index:270;pointer-events:none;text-align:center;color:#fff}
 #intro .copyright{color:#fff;filter:none;text-shadow:none;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-rendering:geometricPrecision}
 #intro .branding{color:#fff;filter:none;text-shadow:none;-webkit-text-stroke:0}
+@keyframes igr{0%,46.4%{opacity:.22}46.5%,100%{opacity:.05}}
 /* ---------- PS2 menu ---------- */
 body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe UI',Arial,sans-serif}
 .menu{position:fixed;inset:0;background:#000;overflow:hidden}
