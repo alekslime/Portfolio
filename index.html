@@ -23,10 +23,10 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 /* ---------- Intro ---------- */
 #intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 1.2s ease;--d:17.04s}
 #intro.done{opacity:0;pointer-events:none;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
-.screen{width:100%;padding-top:75%;position:relative;max-height:100vh;transform-style:preserve-3d;perspective:400px;overflow:hidden}
-.inner{position:absolute;top:0;left:0;height:100%;width:100vw;display:flex;flex-wrap:wrap;align-content:flex-start;padding:1%;padding-top:10%;transform-style:preserve-3d;transform:rotate(-20deg)}
+.screen{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 30%,rgba(70,90,200,.55),transparent 45%),radial-gradient(ellipse at 75% 65%,rgba(40,120,190,.45),transparent 50%),radial-gradient(ellipse at 55% 20%,rgba(120,70,190,.35),transparent 40%),#03040c;transform-style:preserve-3d;perspective:400px;overflow:hidden}
+.inner{position:absolute;top:calc(50% - 43vw);left:-25vw;height:86vw;width:150vw;display:flex;flex-wrap:wrap;align-content:flex-start;padding:1%;transform-style:preserve-3d;transform:rotate(-20deg)}
 .play .inner{animation:enter var(--d) cubic-bezier(1,0,.4,1) infinite}
-.inner-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;transform:translateZ(-30vw) scale(1.4);opacity:.8;
+.inner-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;transform:translateZ(-30vw) scale(7);opacity:.8;
   background:
    radial-gradient(ellipse at 25% 30%,rgba(70,90,200,.55),transparent 45%),
    radial-gradient(ellipse at 75% 65%,rgba(40,120,190,.45),transparent 50%),
@@ -67,6 +67,28 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 #skip:hover,#skip:focus-visible{background:rgba(60,70,130,.8);outline:2px solid #5fb4ff}
 #intro.done #skip,#intro.gated #skip{display:none}#gate{position:absolute;z-index:250;left:50%;top:50%;transform:translate(-50%,-50%);background:none;border:0;color:#cfd6ff;font:inherit;font-size:1.1rem;letter-spacing:.06em;text-shadow:0 0 8px rgba(100,160,255,.6);cursor:pointer;animation:gblink 2.4s ease-in-out infinite}@keyframes gblink{0%,100%{opacity:.35}50%{opacity:1}}
 
+/* ---------- Intro: analog imperfections ---------- */
+#intro .inner-bg{display:none}
+#intro{overflow:hidden;filter:blur(.7px) saturate(.85) contrast(1.06)}
+#intro:before{content:"";position:absolute;inset:0;z-index:260;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7) 100%)}
+#intro:after{content:"";position:absolute;inset:-50%;z-index:261;pointer-events:none;opacity:.17;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .45s steps(4) infinite}
+#intro.done:after,#intro.done .screen:before,#intro.done .screen:after{animation-play-state:paused}
+.screen:before{content:"";position:absolute;left:0;right:0;height:18%;top:-20%;z-index:235;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(180,200,255,.06),transparent);animation:iroll 6s linear infinite}
+.screen:after{content:"";position:absolute;inset:0;z-index:240;pointer-events:none;background:#000;opacity:0;animation:iflick 2.7s infinite}
+.copyright,.branding{filter:blur(.2px);-webkit-text-stroke:.5px rgba(200,210,255,.45);text-shadow:-1.5px 0 1px rgba(255,80,80,.3),1.5px 0 1px rgba(70,120,255,.35),0 0 3px rgba(220,230,255,.8),0 0 12px rgba(120,150,255,.55),0 0 28px rgba(80,110,255,.35)}
+.play .content{animation:content var(--d) infinite,ijit 3.1s steps(1) infinite}
+#intro .haze{position:absolute;inset:0;z-index:255;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 45%,rgba(120,140,255,.16),transparent 65%);backdrop-filter:blur(2px);animation:ihaze 4.3s ease-in-out infinite}
+@keyframes ihaze{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes iroll{to{top:110%}}
+@keyframes iflick{0%,100%{opacity:0}12%{opacity:.05}13%{opacity:.2}14%{opacity:.04}55%{opacity:.08}56%{opacity:0}83%{opacity:.03}84%{opacity:.14}85%{opacity:0}}
+@keyframes ijit{0%,100%{transform:translate(0,0)}22%{transform:translate(.8px,0)}23%{transform:translate(-.7px,.5px)}24%{transform:translate(0,0)}58%{transform:translate(-1px,0)}59%{transform:translate(0,0)}}
+
+/* ---------- Intro: glowing coloured dots with trails ---------- */
+#intro .particles span{width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff;box-shadow:0 0 4px 2px #fff,0 0 10px 5px var(--c),0 0 26px 12px var(--c),0 0 60px 26px var(--c)}
+#intro .particles span:before{content:"";position:absolute;left:50%;top:50%;width:16vw;height:4px;margin-top:-2px;border-radius:4px;transform-origin:0 50%;transform:rotate(var(--a));background:linear-gradient(to right,#fff,var(--c) 18%,transparent);filter:blur(1.2px);box-shadow:0 0 12px 3px var(--c)}
+#intro .particles span:nth-child(1){--c:rgba(255,40,40,.95);--a:38.7deg}
+#intro .particles span:nth-child(2){--c:rgba(40,230,80,.95);--a:-14deg}
+#intro .particles span:nth-child(3){--c:rgba(60,90,255,.98);--a:156deg}
 /* ---------- PS2 menu ---------- */
 body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe UI',Arial,sans-serif}
 .menu{position:fixed;inset:0;background:#000;overflow:hidden}
@@ -123,6 +145,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
       <div id="grid" style="display:contents"></div>
     </div>
   </div>
+  <div class="haze"></div>
   <button id="gate" type="button" hidden>Press any key to start</button>
   <button id="skip" type="button">Skip intro</button>
 </div>
