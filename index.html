@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Your Name – Portfolio</title>
+<title>Aleks Lime – Portfolio</title>
 <meta name="claude:search" content="A personal portfolio that opens with a recreation of the PlayStation 2 startup animation, then becomes an interactive menu modelled on the PS2 system browser: black screen, glowing lights orbiting on tilted paths, and a two-line menu (Projects, About, Skills, Resume, Contact). Keyboard, mouse and touch, with sound effects and ambience.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -140,14 +140,6 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
 .g-x{color:#b9b6e8}.g-o{color:#ff9a9a}.g-t{color:#6fe39a}
 .mute{position:absolute;z-index:6;top:max(.9rem,env(safe-area-inset-top,0px));right:max(.9rem,env(safe-area-inset-right,0px));background:none;color:#8d9099;border:0;font:inherit;font-weight:300;font-size:.85rem;padding:.3rem .5rem;cursor:pointer;opacity:.55}
 .mute:hover,.mute:focus-visible{opacity:1}
-.panel{position:absolute;inset:0;z-index:4;display:none;overflow:auto;background:rgba(0,0,0,.96);padding:max(1.5rem,env(safe-area-inset-top,0px)) 1.5rem 6rem}
-.panel.open{display:block}
-.panel:focus{outline:none}
-.sheet{max-width:640px;margin:4vh auto 0;color:#cfd3e3;font-weight:300}
-.sheet h2{color:#8fd6ff;font-weight:300;font-size:2rem;margin:0 0 1rem;text-shadow:0 0 2px rgba(140,210,255,.9),0 0 10px rgba(60,160,255,.55);-webkit-text-stroke:.5px rgba(110,190,255,.6)}
-.sheet h3{margin:0 0 .3rem;font-size:1.1rem;font-weight:400;color:#e8ecff}
-.sheet p{margin:0 0 .6rem}
-.sheet a{color:#34b6ff}
 .card{border:1px solid rgba(140,147,179,.3);background:rgba(97,106,146,.1);padding:1rem;margin-bottom:.75rem;border-radius:4px}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}
 .chips li{border:1px solid rgba(52,182,255,.5);padding:.2rem .7rem;border-radius:99px}
@@ -183,9 +175,9 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
       <div class="more" id="down" aria-hidden="true">▼</div>
     </div>
   </div>
-  <section class="panel" id="panel" tabindex="-1" aria-label="Details"><div class="sheet" id="sheet"></div></section>
   <div class="hints">
     <button class="hint" id="h-enter" type="button"></button>
+    <button class="hint" id="h-back" type="button"></button>
     <button class="hint" id="h-ver" type="button"><span class="glyph g-t">△</span>Version</button>
   </div>
 </div>
@@ -222,24 +214,31 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
   var AUDIO={boot:'audio/startup.mp3',logo:'audio/playstation2.mp3',ambience:'audio/ambience.mp3',move:'audio/move.mp3',select:'audio/select.mp3',back:'audio/back.mp3'};
   var VOL={logo:.9,boot:.8,ambience:.5,move:.7,select:.8,back:.8};
 
-  var intro=document.getElementById('intro'),panel=document.getElementById('panel'),sheet=document.getElementById('sheet'),
+  var intro=document.getElementById('intro'),
       rows=document.querySelectorAll('#items .item'),upEl=document.getElementById('up'),downEl=document.getElementById('down'),
-      muteBtn=document.getElementById('mute'),hEnter=document.getElementById('h-enter');
-  var DATA=[
-   {l:'Projects',h:`<h2>Projects</h2>
-    <div class="card"><h3>Project one</h3><p>One or two lines on the problem, your role and the result.</p><a href="https://github.com/">Source</a></div>
-    <div class="card"><h3>Project two</h3><p>One or two lines on the problem, your role and the result.</p><a href="https://github.com/">Source</a></div>
-    <div class="card"><h3>Project three</h3><p>One or two lines on the problem, your role and the result.</p><a href="https://github.com/">Source</a></div>`},
-   {l:'About',h:`<h2>About</h2><p>Write two or three sentences about your background, the tools you use and what you’re looking for next. Keep it plain and specific.</p>`},
-   {l:'Skills',h:`<h2>Skills</h2><ul class="chips"><li>HTML &amp; CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>Design</li></ul>`},
-   {l:'Resume',h:`<h2>Resume</h2>
-    <div class="card"><h3>Job title, Company</h3><p>2024 – Present. One line on what you did there.</p></div>
-    <div class="card"><h3>Job title, Company</h3><p>2021 – 2024. One line on what you did there.</p></div>
-    <p><a href="#">Download PDF</a> (add your file link)</p>`},
-   {l:'Contact',h:`<h2>Contact</h2><div class="links"><a href="mailto:you@example.com">you@example.com</a><a href="https://github.com/">GitHub</a><a href="https://www.linkedin.com/">LinkedIn</a></div>`},
-   {l:'Replay intro',act:'replay'}
-  ];
-  var N=DATA.length,VERSION='<h2>Version</h2><p>Portfolio 1.0 · 2026</p><p>Built with plain HTML, CSS and JavaScript. A fan tribute to the PlayStation 2 start-up and browser screens.</p>';
+      muteBtn=document.getElementById('mute'),hEnter=document.getElementById('h-enter'),hBack=document.getElementById('h-back');
+  /* ===== Menus. Every screen is the same two-line list. =====
+     c = orb colour [r,g,b] while that line is selected (edit these freely). url = opens in a new tab. go = opens another list. */
+  var ORB_DEF=[40,100,255],orbCur=[40,100,255],orbTarget=[40,100,255];
+  var GH='https://github.com/alekslime/';
+  var MENUS={
+    root:[{l:'Projects',go:'projects'},{l:'About',go:'about'},{l:'Skills',go:'skills'},{l:'Resume',go:'resume'},{l:'Contact',go:'contact'},{l:'Replay intro',act:'replay'}],
+    projects:[
+      {l:'Resonant',c:[255,138,0],url:GH+'Resonant-AI'},
+      {l:'Periphery OS',c:[233,84,32],url:GH+'periphery-builder'},
+      {l:'Sentry',c:[50,230,120],url:GH+'Sentry'},
+      {l:'Picasso',c:[255,80,170],url:GH+'Picasso'},
+      {l:'Sonora',c:[160,90,255],url:GH+'Sonora'},
+      {l:'The One Who Left',c:[200,30,40],url:GH+'TheOneWhoLeft'},
+      {l:'GPUse',c:[163,255,0],url:GH+'gpuse'}
+    ],
+    about:[{l:'Aleks Lime'},{l:'Computer engineering student'},{l:'Software developer'},{l:'Videographer'},{l:'Photographer'},{l:'Tirana, Albania'}],
+    skills:[{l:'Kotlin'},{l:'Python'},{l:'C and C++'},{l:'C# and Java'},{l:'JavaScript'},{l:'Android'},{l:'Godot'},{l:'Linux'},{l:'ESP32'},{l:'Premiere Pro'},{l:'After Effects'},{l:'Photoshop'}],
+    resume:[{l:'Computer Engineering'},{l:'GDG Tirana 2026, 1st place'},{l:'Meta AI Hackathon 2026'},{l:'Presented at Future2Tech'},{l:'Ford, Hyundai, Chery, MG'},{l:'LinkedIn',url:'https://www.linkedin.com/in/aleks-lime-896673329/'}],
+    contact:[{l:'GitHub',url:'https://github.com/alekslime'},{l:'LinkedIn',url:'https://www.linkedin.com/in/aleks-lime-896673329/'}],
+    version:[{l:'Portfolio 1.0'},{l:'2026'},{l:'HTML, CSS and JavaScript'},{l:'A PlayStation 2 tribute'}]
+  };
+  var list=MENUS.root,trail=[];
   var sel=0,opened=false,muted=false,ctx=null,files={},amb=null,boot=null,logo=null,logoT=0,LOGO_AT=13390;/* logo fades in at 79% of the 17.04s intro (13.46s); the mp3 has ~70ms of leading silence */
 
   function active(){return intro.classList.contains('done')}
@@ -285,50 +284,67 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
 
   /* ---- menu ---- */
   function render(){
-    var s=Math.min(sel,N-2);
-    rows.forEach(function(r,k){var i=s+k;r.textContent=DATA[i].l;r.dataset.i=i;r.setAttribute('aria-current',i===sel?'true':'false')});
+    var N=list.length,s=Math.min(sel,Math.max(0,N-2));
+    rows.forEach(function(r,k){
+      var i=s+k,it=list[i];
+      r.parentNode.style.visibility=it?'visible':'hidden';
+      if(it){r.textContent=it.l;r.dataset.i=i;r.setAttribute('aria-current',i===sel?'true':'false')}
+    });
     upEl.style.visibility=s>0?'visible':'hidden';downEl.style.visibility=s+2<N?'visible':'hidden';
+    orbTarget=(list[sel]&&list[sel].c)||ORB_DEF;
   }
   function setSel(i,quiet){
+    var N=list.length;
     if(i<0)i=N-1;if(i>=N)i=0;
     if(i!==sel&&!quiet)sfx('move');
     sel=i;render();
   }
-  function hint(){hEnter.innerHTML=opened?'<span class="glyph g-o">○</span>Back':'<span class="glyph g-x">✕</span>Enter'}
-  function show(html){sheet.innerHTML=html;panel.classList.add('open');opened=true;panel.scrollTop=0;hint();panel.focus({preventScroll:true})}
-  function openItem(i){
-    var it=DATA[i];sfx('select');
-    if(it.act==='replay'){if(window.replayIntro)window.replayIntro();return}
-    show(it.h);
+  function hint(){
+    hEnter.innerHTML='<span class="glyph g-x">✕</span>Enter';
+    hBack.innerHTML='<span class="glyph g-o">○</span>Back';
+    hBack.style.visibility=trail.length?'visible':'hidden';
   }
-  function back(){if(!opened)return;sfx('back');panel.classList.remove('open');opened=false;hint();rowFor(sel).focus({preventScroll:true})}
   function rowFor(i){for(var k=0;k<rows.length;k++){if(+rows[k].dataset.i===i)return rows[k]}return rows[0]}
-  function version(){sfx('select');show(VERSION)}
+  function goTo(name){trail.push({list:list,sel:sel});list=MENUS[name];sel=0;render();hint();rowFor(sel).focus({preventScroll:true})}
+  function openItem(i){
+    var it=list[i];if(!it)return;
+    if(it.act==='replay'){sfx('select');if(window.replayIntro)window.replayIntro();return}
+    if(it.go){sfx('select');goTo(it.go);return}
+    if(it.url){sfx('select');window.open(it.url,'_blank','noopener');return}
+  }
+  function back(){
+    if(!trail.length)return;
+    sfx('back');var t=trail.pop();list=t.list;sel=t.sel;render();hint();rowFor(sel).focus({preventScroll:true});
+  }
+  function version(){if(list===MENUS.version)return;sfx('select');goTo('version')}
+  function resetMenu(){list=MENUS.root;trail=[];sel=0;render();hint()}
 
   rows.forEach(function(r){
-    r.addEventListener('mouseenter',function(){if(active()&&!opened)setSel(+r.dataset.i)});
-    r.addEventListener('click',function(){if(!active()||opened)return;setSel(+r.dataset.i,true);openItem(sel)});
+    r.addEventListener('mouseenter',function(){if(active())setSel(+r.dataset.i)});
+    r.addEventListener('click',function(){if(!active())return;setSel(+r.dataset.i,true);openItem(sel)});
   });
+  /* keys: Up/Down move, Right/Enter/Space = X, Left/Esc/Backspace = O, V or T = Triangle */
   document.addEventListener('keydown',function(e){
     if(!active()||e.ctrlKey||e.metaKey||e.altKey)return;
-    var k=e.key,inLink=e.target.closest&&e.target.closest('a');
-    if(k==='ArrowDown'&&!opened){e.preventDefault();setSel(sel+1)}
-    else if(k==='ArrowUp'&&!opened){e.preventDefault();setSel(sel-1)}
-    else if((k==='Enter'||k===' ')&&!opened&&!inLink){e.preventDefault();openItem(sel)}
-    else if((k==='Escape'||k==='Backspace')&&opened){e.preventDefault();back()}
-    else if(k==='v'||k==='V'){version()}
+    var k=e.key;
+    if(k==='ArrowDown'){e.preventDefault();setSel(sel+1)}
+    else if(k==='ArrowUp'){e.preventDefault();setSel(sel-1)}
+    else if(k==='ArrowRight'||k==='Enter'||k===' '){e.preventDefault();if(!e.repeat)openItem(sel)}
+    else if(k==='ArrowLeft'||k==='Escape'||k==='Backspace'){e.preventDefault();back()}
+    else if(k==='v'||k==='V'||k==='t'||k==='T'){version()}
     else if(k==='m'||k==='M'){toggleMute()}
   });
-  hEnter.addEventListener('click',function(){if(!active())return;opened?back():openItem(sel)});
+  hEnter.addEventListener('click',function(){if(active())openItem(sel)});
+  hBack.addEventListener('click',function(){if(active())back()});
   document.getElementById('h-ver').addEventListener('click',function(){if(active())version()});
   muteBtn.addEventListener('click',toggleMute);
   var stage=document.getElementById('stage'),ty=0,wt=0;
   stage.addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
-  stage.addEventListener('touchend',function(e){if(opened)return;var d=e.changedTouches[0].clientY-ty;if(d<-40)setSel(sel+1);else if(d>40)setSel(sel-1)},{passive:true});
-  stage.addEventListener('wheel',function(e){if(opened||Date.now()-wt<180)return;wt=Date.now();setSel(sel+(e.deltaY>0?1:-1))},{passive:true});
+  stage.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientY-ty;if(d<-40)setSel(sel+1);else if(d>40)setSel(sel-1)},{passive:true});
+  stage.addEventListener('wheel',function(e){if(Date.now()-wt<180)return;wt=Date.now();setSel(sel+(e.deltaY>0?1:-1))},{passive:true});
 
   window.onIntroStart=function(){
-    panel.classList.remove('open');opened=false;hint();
+    resetMenu();
     cancelAnimationFrame(ambFade);if(amb)amb.pause();
     var t0=Date.now();clearTimeout(logoT);if(logo){logo.pause();try{logo.currentTime=0}catch(e){}}
     logoT=setTimeout(function(){if(logo&&!logo.bad&&intro.classList.contains('play')){try{logo.currentTime=0;logo.play().catch(function(){})}catch(e){}}},LOGO_AT);
@@ -358,11 +374,12 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
   function orb(i,s,R,H){var u=((s%60)+60)%60;return ring(u,R,H+T*(K+i)*u/60)}
   function dot(p,r,a,core){
     var gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
-    gr.addColorStop(0,'rgba(255,255,255,'+(a*core)+')');gr.addColorStop(.12,'rgba(235,245,255,'+(.9*a*core)+')');gr.addColorStop(.35,'rgba(130,190,255,'+(.45*a)+')');gr.addColorStop(1,'rgba(40,100,255,0)');
+    gr.addColorStop(0,'rgba(255,255,255,'+(a*core)+')');gr.addColorStop(.12,'rgba(235,245,255,'+(.9*a*core)+')');var c0=Math.round(orbCur[0]),c1=Math.round(orbCur[1]),c2=Math.round(orbCur[2]);gr.addColorStop(.35,'rgba('+Math.min(255,c0+90)+','+Math.min(255,c1+90)+','+c2+','+(.45*a)+')');gr.addColorStop(1,'rgba('+c0+','+c1+','+c2+',0)');
     g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,r,0,T);g.fill();
   }
   function path(fn){g.beginPath();for(var i=0;i<=64;i++){var q=fn(i/64*T);i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)}g.stroke()}
   function frame(){
+    for(var q0=0;q0<3;q0++)orbCur[q0]+=(orbTarget[q0]-orbCur[q0])*.08;
     var d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes(),
         H=((d.getHours()%12)+m/60)/12*T,R=.45+.55*((m+s/60)/60);
     g.clearRect(0,0,S,S);g.globalCompositeOperation='lighter';
