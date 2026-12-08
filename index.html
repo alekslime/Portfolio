@@ -109,11 +109,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 .copyright{font-size:clamp(1.8rem,3.4vw,3.2rem)}
 .copyright{color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:0 0 5px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.7),-1px 0 1px rgba(255,80,80,.25),1px 0 1px rgba(70,120,255,.3)}
 .titles{position:absolute;inset:0;z-index:270;pointer-events:none;text-align:center;color:#fff}
-#intro .copyright{color:#fff;filter:none;text-shadow:none;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-rendering:geometricPrecision}
+#intro .copyright{color:#fff;filter:blur(.9px);text-shadow:none;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-rendering:geometricPrecision}
 #intro .branding{color:#fff;filter:none;text-shadow:none;-webkit-text-stroke:0}
 @keyframes igr{0%,46.4%{opacity:.15}46.5%,100%{opacity:.05}}
 #intro .particles{display:none}
-#dots-cv{position:absolute;inset:0;width:100%;height:100%;z-index:230;pointer-events:none}
+#dots-cv{position:absolute;inset:0;width:100%;height:100%;z-index:230;pointer-events:none;filter:brightness(2.6)}
 /* ---------- PS2 menu ---------- */
 body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe UI',Arial,sans-serif}
 .menu{position:fixed;inset:0;background:#000;overflow:hidden}
@@ -166,8 +166,8 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
       <div class="particles"><span></span><span></span><span></span></div>
       <div id="grid" style="display:contents"></div>
     </div>
+    <canvas id="dots-cv" aria-hidden="true"></canvas>
   </div>
-  <canvas id="dots-cv" aria-hidden="true"></canvas>
   <div class="titles"><p class="copyright">Sony Computer Entertainment</p><p class="branding">Playstation<span class="is-small">®</span>&nbsp;2</p></div>
   <div class="haze"></div>
   <button id="skip" type="button">Skip intro</button>
