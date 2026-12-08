@@ -71,7 +71,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Play',system-ui,
 body{background:#000;color:#bfc4d4;font-family:'Open Sans','Segoe UI',Arial,sans-serif}
 .menu{position:fixed;inset:0;background:#000;overflow:hidden}
 .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(.5rem,3vw,2.5rem);padding:0 4vw 3rem}
-#orb-cv{width:clamp(170px,30vw,280px);height:clamp(170px,30vw,280px);flex:none}
+#orb-cv{width:clamp(200px,34vw,360px);height:clamp(200px,34vw,360px);flex:none}
 .list{min-width:min(18rem,50vw)}
 .items{list-style:none;margin:0;padding:0}
 .item{display:block;background:none;border:0;font:inherit;font-weight:300;font-size:clamp(1.3rem,3.4vw,2rem);line-height:1.45;color:#8d9099;text-shadow:0 1px 4px #000;cursor:pointer;padding:0;text-align:left;white-space:nowrap}
@@ -268,7 +268,7 @@ body{background:#000;color:#bfc4d4;font-family:'Open Sans','Segoe UI',Arial,sans
    Orb i sits i*u/60 of a turn ahead of orb 0 (u = seconds), so they merge into 1 orb at :00, 2 at :30, 3 at :20/:40, 4 at :15/:45, 5 at :12/:24/:36/:48, 6 at :10/:50.
    They all meet where the hour hand points at :00, and the sphere grows from small to full size during the hour. ---- */
   var cv=document.getElementById('orb-cv'),g=cv.getContext('2d'),S=0,T=6.2832;
-  function fit(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);S=r.width;cv.width=cv.height=Math.round(S*d);g.setTransform(d,0,0,d,0,0)}
+  function fit(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,3);S=r.width;cv.width=cv.height=Math.round(S*d);g.setTransform(d,0,0,d,0,0)}
   window.addEventListener('resize',fit);
   function P(R,tx,tz,sp,a){
     var x=Math.sin(a)*R,y=-Math.cos(a)*R,z=0,c=Math.cos(tx),s=Math.sin(tx),y1=y*c-z*s,z1=y*s+z*c;y=y1;z=z1;
@@ -277,10 +277,10 @@ body{background:#000;color:#bfc4d4;font-family:'Open Sans','Segoe UI',Arial,sans
     return{x:S/2+x3*p*S*.36,y:S/2+y*p*S*.36,z:z3};
   }
   function ring(u,R,a){return P(R,.9*Math.sin(T*2*u/60),.5*Math.sin(T*3*u/60),T*u/60,a)}
-  function orb(i,s,R,H){var u=((s%60)+60)%60;return ring(u,R,H+T*(3+i)*u/60)}
+  function orb(i,s,R,H){var u=((s%60)+60)%60;return ring(u,R,H+T*(5+i)*u/60)}
   function dot(p,r,a,core){
     var gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
-    gr.addColorStop(0,'rgba(255,255,255,'+(a*core)+')');gr.addColorStop(.25,'rgba(170,215,255,'+(.85*a)+')');gr.addColorStop(1,'rgba(60,120,255,0)');
+    gr.addColorStop(0,'rgba(255,255,255,'+(a*core)+')');gr.addColorStop(.12,'rgba(235,245,255,'+(.9*a*core)+')');gr.addColorStop(.35,'rgba(130,190,255,'+(.45*a)+')');gr.addColorStop(1,'rgba(40,100,255,0)');
     g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,r,0,T);g.fill();
   }
   function path(fn){g.beginPath();for(var i=0;i<=64;i++){var q=fn(i/64*T);i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)}g.stroke()}
@@ -289,15 +289,15 @@ body{background:#000;color:#bfc4d4;font-family:'Open Sans','Segoe UI',Arial,sans
         H=((d.getHours()%12)+m/60)/12*T,R=.45+.55*((m+s/60)/60);
     g.clearRect(0,0,S,S);g.globalCompositeOperation='lighter';
     g.strokeStyle='rgba(120,170,255,.16)';g.lineWidth=1;
-    path(function(a){return ring(s,R,a)});
-    path(function(a){return P(R,1.15,-.7,-T*s/60,a)});
-    path(function(a){return P(R,.35,1.2,T*2*s/60,a)});
+    
+    
+    
     for(var i=0;i<7;i++){
-      for(var j=14;j>=1;j--){
-        var q=orb(i,s-j*.05,R,H),da=.3+.7*(q.z+1)/2;
-        dot(q,S*.03*(1-j/16),(1-j/15)*da*.4,.3);
+      for(var j=30;j>=1;j--){
+        var q=orb(i,s-j*.03,R,H),da=.3+.7*(q.z+1)/2;
+        dot(q,S*.032*(1-j/32),Math.pow(1-j/31,1.5)*da*.2,.3);
       }
-      var p=orb(i,s,R,H),dd=.3+.7*(p.z+1)/2;dot(p,S*.05*(.7+.3*dd),dd,1);
+      var p=orb(i,s,R,H),dd=.3+.7*(p.z+1)/2;dot(p,S*.055*(.7+.3*dd),dd,1);
     }
     g.globalCompositeOperation='source-over';
   }
