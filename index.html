@@ -69,7 +69,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 
 /* ---------- Intro: analog imperfections ---------- */
 #intro .inner-bg{display:none}
-#intro{overflow:hidden;filter:blur(.7px) saturate(.85) contrast(1.06)}
+#intro{overflow:hidden}
+#intro .screen{filter:blur(.7px) saturate(.85) contrast(1.06)}
 #intro:before{content:"";position:absolute;inset:0;z-index:260;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7) 100%)}
 #intro:after{content:"";position:absolute;inset:-50%;z-index:261;pointer-events:none;opacity:.17;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .45s steps(4) infinite}
 #intro.done:after,#intro.done .screen:before,#intro.done .screen:after{animation-play-state:paused}
@@ -90,9 +91,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 #intro .particles span:nth-child(2){--c:rgba(40,230,80,.95);--a:-14deg}
 #intro .particles span:nth-child(3){--c:rgba(60,90,255,.98);--a:156deg}
 /* ---------- Intro: clean logo phase (pure black, crystal-clear text) ---------- */
-.play .copyright{animation:copyright var(--d) linear infinite,ijc 3.1s steps(1) infinite}
+.play .copyright{animation:copyright var(--d) linear infinite}
 .branding{filter:none;-webkit-text-stroke:0;text-shadow:none;color:#fff}
-#intro.play{animation:ifilt var(--d) infinite}
+#intro.play .screen{animation:ifilt var(--d) infinite}
 #intro.play:before,#intro.play:after,#intro.play .haze,#intro.play .screen:before,#intro.play .screen:after{animation-name:ivis}
 #intro.play:after{animation:grain .45s steps(4) infinite,ivis var(--d) infinite}
 #intro.play:before{animation:ivis var(--d) infinite}
@@ -107,6 +108,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 #intro.done:before,#intro.done:after,#intro.done .haze,#intro.done .screen:before,#intro.done .screen:after{display:none}
 .copyright{font-size:clamp(1.8rem,3.4vw,3.2rem)}
 .copyright{color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:0 0 5px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.7),-1px 0 1px rgba(255,80,80,.25),1px 0 1px rgba(70,120,255,.3)}
+.titles{position:absolute;inset:0;z-index:270;pointer-events:none;text-align:center;color:#fff}
+#intro .copyright{color:#fff;filter:none;text-shadow:none;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-rendering:geometricPrecision}
+#intro .branding{color:#fff;filter:none;text-shadow:none;-webkit-text-stroke:0}
 /* ---------- PS2 menu ---------- */
 body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe UI',Arial,sans-serif}
 .menu{position:fixed;inset:0;background:#000;overflow:hidden}
@@ -153,16 +157,14 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
 
 <div id="intro" class="play" role="presentation">
   <div class="screen">
-    <div class="content">
-      <p class="copyright">Sony Computer Entertainment</p>
-      <p class="branding">Playstation<span class="is-small">®</span>&nbsp;2</p>
-    </div>
+    <div class="content"></div>
     <div class="inner">
       <div class="inner-bg"></div>
       <div class="particles"><span></span><span></span><span></span></div>
       <div id="grid" style="display:contents"></div>
     </div>
   </div>
+  <div class="titles"><p class="copyright">Sony Computer Entertainment</p><p class="branding">Playstation<span class="is-small">®</span>&nbsp;2</p></div>
   <div class="haze"></div>
   <button id="skip" type="button">Skip intro</button>
 </div>
