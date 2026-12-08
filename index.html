@@ -98,7 +98,7 @@ body{background:#000;color:#bfc4d4;font-family:'Open Sans','Segoe UI',Arial,sans
 .chips li{border:1px solid rgba(52,182,255,.5);padding:.2rem .7rem;border-radius:99px}
 .links a{display:block;margin-bottom:.5rem}
 @media (max-width:560px){.stage{flex-direction:column;gap:.5rem}.list{min-width:0}}
-@media (prefers-reduced-motion:reduce){#intro{display:none}}
+
 </style>
 </head>
 <body>
@@ -264,42 +264,47 @@ body{background:#000;color:#bfc4d4;font-family:'Open Sans','Segoe UI',Arial,sans
     rowFor(sel).focus({preventScroll:true});startAmb();
   };
 
-  /* ---- orbiting lights ---- */
-  var cv=document.getElementById('orb-cv'),g=cv.getContext('2d'),S=0;
+  /* ---- orbiting lights: a real clock. 7 orbs = days of the week.
+   Orb i sits i*u/60 of a turn ahead of orb 0 (u = seconds), so they merge into 1 orb at :00, 2 at :30, 3 at :20/:40, 4 at :15/:45, 5 at :12/:24/:36/:48, 6 at :10/:50.
+   They all meet where the hour hand points at :00, and the sphere grows from small to full size during the hour. ---- */
+  var cv=document.getElementById('orb-cv'),g=cv.getContext('2d'),S=0,T=6.2832;
   function fit(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);S=r.width;cv.width=cv.height=Math.round(S*d);g.setTransform(d,0,0,d,0,0)}
   window.addEventListener('resize',fit);
-  var O=[{rx:.5,rz:.2,ph:0,sp:.9,n:2},{rx:1.1,rz:-.6,ph:1.5,sp:-.7,n:2},{rx:1.9,rz:.9,ph:3,sp:.6,n:2},{rx:.2,rz:-1.2,ph:4.2,sp:-1,n:1}];
-  function pt(o,a,t){
-    var x=Math.cos(a),y=Math.sin(a),z=0,c=Math.cos(o.rx),s=Math.sin(o.rx),y1=y*c,z1=y*s;y=y1;z=z1;
-    c=Math.cos(o.rz);s=Math.sin(o.rz);var x2=x*c-y*s,y2=x*s+y*c;x=x2;y=y2;
-    var gy=t*.25,x3=x*Math.cos(gy)+z*Math.sin(gy),z3=-x*Math.sin(gy)+z*Math.cos(gy);
-    var p=1/(1-z3*.25);return{x:S/2+x3*p*S*.36,y:S/2+y*p*S*.36,z:z3};
+  function P(R,tx,tz,sp,a){
+    var x=Math.sin(a)*R,y=-Math.cos(a)*R,z=0,c=Math.cos(tx),s=Math.sin(tx),y1=y*c-z*s,z1=y*s+z*c;y=y1;z=z1;
+    c=Math.cos(tz);s=Math.sin(tz);var x2=x*c-y*s,y2=x*s+y*c;x=x2;y=y2;
+    c=Math.cos(sp);s=Math.sin(sp);var x3=x*c+z*s,z3=-x*s+z*c,p=1/(1-z3*.25);
+    return{x:S/2+x3*p*S*.36,y:S/2+y*p*S*.36,z:z3};
   }
+  function ring(u,R,a){return P(R,.9*Math.sin(T*2*u/60),.5*Math.sin(T*3*u/60),T*u/60,a)}
+  function orb(i,s,R,H){var u=((s%60)+60)%60;return ring(u,R,H+T*(3+i)*u/60)}
   function dot(p,r,a,core){
     var gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
     gr.addColorStop(0,'rgba(255,255,255,'+(a*core)+')');gr.addColorStop(.25,'rgba(170,215,255,'+(.85*a)+')');gr.addColorStop(1,'rgba(60,120,255,0)');
-    g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,r,0,6.2832);g.fill();
+    g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,r,0,T);g.fill();
   }
-  function frame(t,still){
+  function path(fn){g.beginPath();for(var i=0;i<=64;i++){var q=fn(i/64*T);i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)}g.stroke()}
+  function frame(){
+    var d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes(),
+        H=((d.getHours()%12)+m/60)/12*T,R=.45+.55*((m+s/60)/60);
     g.clearRect(0,0,S,S);g.globalCompositeOperation='lighter';
-    O.forEach(function(o){
-      g.beginPath();for(var i=0;i<=64;i++){var q=pt(o,i/64*6.2832,t);i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)}
-      g.strokeStyle='rgba(120,170,255,.16)';g.lineWidth=1;g.stroke();
-      for(var k=0;k<o.n;k++){
-        var a=o.ph+k*Math.PI+t*o.sp,dir=o.sp>0?1:-1;
-        for(var j=12;j>=1;j--){
-          var q2=pt(o,a-dir*j*.07,t),da=.3+.7*(q2.z+1)/2;
-          dot(q2,S*.03*(1-j/14),(1-j/13)*da*.45,.3);
-        }
-        var p=pt(o,a,t),d=.3+.7*(p.z+1)/2;dot(p,S*.05*(.7+.3*d),d,1);
+    g.strokeStyle='rgba(120,170,255,.16)';g.lineWidth=1;
+    path(function(a){return ring(s,R,a)});
+    path(function(a){return P(R,1.15,-.7,-T*s/60,a)});
+    path(function(a){return P(R,.35,1.2,T*2*s/60,a)});
+    for(var i=0;i<7;i++){
+      for(var j=14;j>=1;j--){
+        var q=orb(i,s-j*.05,R,H),da=.3+.7*(q.z+1)/2;
+        dot(q,S*.03*(1-j/16),(1-j/15)*da*.4,.3);
       }
-    });
+      var p=orb(i,s,R,H),dd=.3+.7*(p.z+1)/2;dot(p,S*.05*(.7+.3*dd),dd,1);
+    }
     g.globalCompositeOperation='source-over';
   }
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function loop(ms){if(active())frame(ms/1000);requestAnimationFrame(loop)}
+  function loop(ms){if(active())frame();requestAnimationFrame(loop)}
   fit();
-  if(reduce){frame(2)}else requestAnimationFrame(loop);
+  requestAnimationFrame(loop);
 
   setSel(0,true);hint();
   if(!active())window.onIntroStart();
