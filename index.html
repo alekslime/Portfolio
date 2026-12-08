@@ -99,8 +99,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 #intro.play .haze{animation:ihaze 4.3s ease-in-out infinite,ivis var(--d) infinite}
 #intro.play .screen:before{animation:iroll 6s linear infinite,ivis var(--d) infinite}
 #intro.play .screen:after{animation:iflick 2.7s infinite,ivis var(--d) infinite}
-@keyframes ifilt{0%,46.4%,97.1%,100%{filter:blur(.7px) saturate(.85) contrast(1.06)}46.5%,97%{filter:none}}
-@keyframes ivis{0%,46.4%,97.1%,100%{visibility:visible}46.5%,97%{visibility:hidden}}
+@keyframes ifilt{0%,46.4%{filter:blur(.7px) saturate(.85) contrast(1.06)}46.5%,100%{filter:none}}
+@keyframes ivis{0%,46.4%{visibility:visible}46.5%,100%{visibility:hidden}}
 @keyframes ijc{0%,100%{transform:translate(-50%,-50%)}22%{transform:translate(calc(-50% + .8px),-50%)}23%{transform:translate(calc(-50% - .7px),calc(-50% + .5px))}24%{transform:translate(-50%,-50%)}58%{transform:translate(calc(-50% - 1px),-50%)}59%{transform:translate(-50%,-50%)}}
 
 /* ---------- PS2 menu ---------- */
@@ -196,7 +196,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
     intro.classList.remove('done','play');
     void intro.offsetWidth;
     intro.classList.add('play');
-    timer=setTimeout(end,17300);if(window.onIntroStart)window.onIntroStart();
+    timer=setTimeout(end,16850);if(window.onIntroStart)window.onIntroStart();
   }
   document.getElementById('skip').addEventListener('click',end);
   window.replayIntro=start;
