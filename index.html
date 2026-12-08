@@ -58,7 +58,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 .play .particles span:nth-child(3){animation:p3 calc(var(--d)/2) cubic-bezier(0,.74,.46,1) infinite}
 @keyframes enter{0%{transform:rotate(-20deg)}60%,100%{transform:rotate(100deg) scale(4)}}
 @keyframes copyright{0%,5%{opacity:0}10%,35%{opacity:1}40%,100%{opacity:0}}
-@keyframes content{0%{background:#000}5%,43%{background:transparent}48%,100%{background:#000}}
+@keyframes content{0%{background:#000}5%,35%{background:transparent}46%,100%{background:#000}}
 @keyframes branding{0%,79%{opacity:0;transform:translate3d(-50%,-50%,0) scale(1.5)}81%,95%{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}98%,100%{opacity:0;transform:translate3d(-50%,-50%,0) scale(1.5)}}
 @keyframes p1{0%{opacity:0;transform:none}20%,80%{opacity:1}100%{transform:translate(-25vw,-20vw);opacity:0}}
 @keyframes p2{0%{opacity:0;transform:none}20%,80%{opacity:1}100%{transform:translate(-40vw,10vw);opacity:0}}
@@ -76,7 +76,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 .screen:before{content:"";position:absolute;left:0;right:0;height:18%;top:-20%;z-index:235;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(180,200,255,.06),transparent);animation:iroll 6s linear infinite}
 .screen:after{content:"";position:absolute;inset:0;z-index:240;pointer-events:none;background:#000;opacity:0;animation:iflick 2.7s infinite}
 .copyright,.branding{filter:blur(.2px);-webkit-text-stroke:.5px rgba(200,210,255,.45);text-shadow:-1.5px 0 1px rgba(255,80,80,.3),1.5px 0 1px rgba(70,120,255,.35),0 0 3px rgba(220,230,255,.8),0 0 12px rgba(120,150,255,.55),0 0 28px rgba(80,110,255,.35)}
-.play .content{animation:content var(--d) infinite,ijit 3.1s steps(1) infinite}
+.play .content{animation:content var(--d) infinite}
 #intro .haze{position:absolute;inset:0;z-index:255;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 45%,rgba(120,140,255,.16),transparent 65%);backdrop-filter:blur(2px);animation:ihaze 4.3s ease-in-out infinite}
 @keyframes ihaze{0%,100%{opacity:.7}50%{opacity:1}}
 @keyframes iroll{to{top:110%}}
@@ -89,6 +89,20 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 #intro .particles span:nth-child(1){--c:rgba(255,40,40,.95);--a:38.7deg}
 #intro .particles span:nth-child(2){--c:rgba(40,230,80,.95);--a:-14deg}
 #intro .particles span:nth-child(3){--c:rgba(60,90,255,.98);--a:156deg}
+/* ---------- Intro: clean logo phase (pure black, crystal-clear text) ---------- */
+.play .copyright{animation:copyright var(--d) linear infinite,ijc 3.1s steps(1) infinite}
+.branding{filter:none;-webkit-text-stroke:0;text-shadow:none;color:#fff}
+#intro.play{animation:ifilt var(--d) infinite}
+#intro.play:before,#intro.play:after,#intro.play .haze,#intro.play .screen:before,#intro.play .screen:after{animation-name:ivis}
+#intro.play:after{animation:grain .45s steps(4) infinite,ivis var(--d) infinite}
+#intro.play:before{animation:ivis var(--d) infinite}
+#intro.play .haze{animation:ihaze 4.3s ease-in-out infinite,ivis var(--d) infinite}
+#intro.play .screen:before{animation:iroll 6s linear infinite,ivis var(--d) infinite}
+#intro.play .screen:after{animation:iflick 2.7s infinite,ivis var(--d) infinite}
+@keyframes ifilt{0%,46.4%,97.1%,100%{filter:blur(.7px) saturate(.85) contrast(1.06)}46.5%,97%{filter:none}}
+@keyframes ivis{0%,46.4%,97.1%,100%{visibility:visible}46.5%,97%{visibility:hidden}}
+@keyframes ijc{0%,100%{transform:translate(-50%,-50%)}22%{transform:translate(calc(-50% + .8px),-50%)}23%{transform:translate(calc(-50% - .7px),calc(-50% + .5px))}24%{transform:translate(-50%,-50%)}58%{transform:translate(calc(-50% - 1px),-50%)}59%{transform:translate(-50%,-50%)}}
+
 /* ---------- PS2 menu ---------- */
 body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe UI',Arial,sans-serif}
 .menu{position:fixed;inset:0;background:#000;overflow:hidden}
@@ -146,7 +160,6 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
     </div>
   </div>
   <div class="haze"></div>
-  <button id="gate" type="button" hidden>Press any key to start</button>
   <button id="skip" type="button">Skip intro</button>
 </div>
 
@@ -188,7 +201,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
   document.getElementById('skip').addEventListener('click',end);
   window.replayIntro=start;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var gate=document.getElementById('gate');intro.classList.remove('play');intro.classList.add('gated');gate.hidden=false;function begin(){if(!intro.classList.contains('gated'))return;intro.classList.remove('gated');gate.hidden=true;window.removeEventListener('keydown',begin);start()}gate.addEventListener('click',begin);intro.addEventListener('click',begin);window.addEventListener('keydown',begin);
+  document.addEventListener('DOMContentLoaded',start);
 })();
 </script>
 <script>
@@ -289,7 +302,10 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
   window.onIntroStart=function(){
     panel.classList.remove('open');opened=false;hint();
     if(amb)amb.pause();
-    if(boot&&!boot.bad){try{boot.currentTime=0;var p=boot.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+    if(boot&&!boot.bad){var t0=Date.now();try{boot.currentTime=0;var p=boot.play();if(p&&p.catch)p.catch(function(){
+      function late(){window.removeEventListener('pointerdown',late);window.removeEventListener('keydown',late);
+        if(intro.classList.contains('play')&&boot.paused){try{boot.currentTime=Math.min((Date.now()-t0)/1000,boot.duration||99);boot.play().catch(function(){})}catch(e){}}}
+      window.addEventListener('pointerdown',late);window.addEventListener('keydown',late)})}catch(e){}}
   };
   window.onIntroEnd=function(){
     if(boot)boot.pause();
