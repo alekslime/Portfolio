@@ -388,7 +388,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
     if(!intro.classList.contains('play'))return;
     var a=null,an=intro.getAnimations({subtree:true});for(var i=0;i<an.length;i++){if(an[i].animationName==='content'){a=an[i];break}}
     if(!a)return;var t=a.currentTime/1000,ph=(t%CYC)/CYC;
-    var dip=1-Math.min(1,Math.max(0,(t/D-.35)/.11));if(dip<=0)return;
+    var dip=1-Math.min(1,Math.max(0,(t/D-.33)/.06));if(dip<=0)return;
     var al=(ph<.2?ph/.2:ph<.8?1:Math.max(0,(1-ph)/.2))*dip;if(al<=0)return;
     g.globalCompositeOperation='lighter';g.lineCap='round';
     DOTS.forEach(function(d){
