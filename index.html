@@ -70,7 +70,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 /* ---------- Intro: analog imperfections ---------- */
 #intro .inner-bg{display:none}
 #intro{overflow:hidden;filter:blur(.7px) saturate(.85) contrast(1.06)}
-#intro:before{content:"";position:absolute;inset:0;z-index:260;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7) 100%)}
+#intro:before{content:"";position:absolute;inset:0;z-index:260;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7) 100%)}
 #intro:after{content:"";position:absolute;inset:-50%;z-index:261;pointer-events:none;opacity:.17;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .45s steps(4) infinite}
 #intro.done:after,#intro.done .screen:before,#intro.done .screen:after{animation-play-state:paused}
 .screen:before{content:"";position:absolute;left:0;right:0;height:18%;top:-20%;z-index:235;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(180,200,255,.06),transparent);animation:iroll 6s linear infinite}
@@ -103,6 +103,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 @keyframes ivis{0%,46.4%{visibility:visible}46.5%,100%{visibility:hidden}}
 @keyframes ijc{0%,100%{transform:translate(-50%,-50%)}22%{transform:translate(calc(-50% + .8px),-50%)}23%{transform:translate(calc(-50% - .7px),calc(-50% + .5px))}24%{transform:translate(-50%,-50%)}58%{transform:translate(calc(-50% - 1px),-50%)}59%{transform:translate(-50%,-50%)}}
 
+#intro.done{filter:none}
+#intro.done:before,#intro.done:after,#intro.done .haze,#intro.done .screen:before,#intro.done .screen:after{display:none}
+.copyright{font-size:clamp(1.8rem,3.4vw,3.2rem)}
 /* ---------- PS2 menu ---------- */
 body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe UI',Arial,sans-serif}
 .menu{position:fixed;inset:0;background:#000;overflow:hidden}
