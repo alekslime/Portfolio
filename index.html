@@ -267,7 +267,7 @@ body{background:#000;color:#bfc4d4;font-family:'Open Sans','Segoe UI',Arial,sans
   /* ---- orbiting lights: a real clock. 7 orbs = days of the week.
    Orb i sits i*u/60 of a turn ahead of orb 0 (u = seconds), so they merge into 1 orb at :00, 2 at :30, 3 at :20/:40, 4 at :15/:45, 5 at :12/:24/:36/:48, 6 at :10/:50.
    They all meet where the hour hand points at :00, and the sphere grows from small to full size during the hour. ---- */
-  var cv=document.getElementById('orb-cv'),g=cv.getContext('2d'),S=0,T=6.2832;
+  var cv=document.getElementById('orb-cv'),g=cv.getContext('2d'),S=0,T=6.2832,K=18;/* K = orbit speed in turns per minute (whole number). Raise it for faster, lower it for slower. */
   function fit(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,3);S=r.width;cv.width=cv.height=Math.round(S*d);g.setTransform(d,0,0,d,0,0)}
   window.addEventListener('resize',fit);
   function P(R,tx,tz,sp,a){
@@ -277,7 +277,7 @@ body{background:#000;color:#bfc4d4;font-family:'Open Sans','Segoe UI',Arial,sans
     return{x:S/2+x3*p*S*.36,y:S/2+y*p*S*.36,z:z3};
   }
   function ring(u,R,a){return P(R,.9*Math.sin(T*2*u/60),.5*Math.sin(T*3*u/60),T*u/60,a)}
-  function orb(i,s,R,H){var u=((s%60)+60)%60;return ring(u,R,H+T*(5+i)*u/60)}
+  function orb(i,s,R,H){var u=((s%60)+60)%60;return ring(u,R,H+T*(K+i)*u/60)}
   function dot(p,r,a,core){
     var gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
     gr.addColorStop(0,'rgba(255,255,255,'+(a*core)+')');gr.addColorStop(.12,'rgba(235,245,255,'+(.9*a*core)+')');gr.addColorStop(.35,'rgba(130,190,255,'+(.45*a)+')');gr.addColorStop(1,'rgba(40,100,255,0)');
@@ -294,7 +294,7 @@ body{background:#000;color:#bfc4d4;font-family:'Open Sans','Segoe UI',Arial,sans
     
     for(var i=0;i<7;i++){
       for(var j=30;j>=1;j--){
-        var q=orb(i,s-j*.03,R,H),da=.3+.7*(q.z+1)/2;
+        var q=orb(i,s-j*.02,R,H),da=.3+.7*(q.z+1)/2;
         dot(q,S*.032*(1-j/32),Math.pow(1-j/31,1.5)*da*.2,.3);
       }
       var p=orb(i,s,R,H),dd=.3+.7*(p.z+1)/2;dot(p,S*.055*(.7+.3*dd),dd,1);
