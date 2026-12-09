@@ -130,6 +130,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
 #orb-cv{width:clamp(12.5rem,34vw,22.5rem);height:clamp(12.5rem,34vw,22.5rem);flex:none}
 .list{min-width:min(18rem,50vw)}
 .items{list-style:none;margin:0;padding:0}
+.item .sub{display:block;font-size:.5em;line-height:1.3;letter-spacing:.02em;text-shadow:none;-webkit-text-stroke:0;opacity:.75}
 .item{display:block;background:none;border:0;font:inherit;font-weight:300;font-size:clamp(1.3rem,3.4vw,2rem);line-height:1.45;color:#a3a5ad;text-shadow:-.09375rem 0 .0625rem rgba(255,80,80,.16),.09375rem 0 .0625rem rgba(70,120,255,.2),0 0 .125rem rgba(200,205,220,.45),0 0 .5625rem rgba(160,170,200,.28);-webkit-text-stroke:.03125rem rgba(190,195,210,.4);filter:blur(.0375rem);cursor:pointer;padding:0;text-align:left;white-space:nowrap}
 .item[aria-current="true"]{color:rgb(var(--hl,143,214,255));font-weight:400;text-shadow:-.09375rem 0 .0625rem rgba(255,80,80,.2),.09375rem 0 .0625rem rgba(70,130,255,.25),0 0 .125rem rgba(var(--hl,140,210,255),.95),0 0 .5rem rgba(var(--hc,60,160,255),.7),0 0 1.25rem rgba(var(--hc,40,120,255),.45);-webkit-text-stroke:.0375rem rgba(var(--hl,110,190,255),.7)}
 .item:focus-visible{outline:none}
@@ -238,7 +239,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
     sk_code:[{l:'Kotlin'},{l:'Python'},{l:'C and C++'},{l:'C# and Java'},{l:'GDScript'},{l:'HTML, CSS and JavaScript'},{l:'Android'},{l:'Godot'},{l:'Linux'},{l:'ESP32'}],
     sk_video:[{l:'Premiere Pro'},{l:'After Effects'},{l:'Photoshop'},{l:'Lightroom'},{l:'Blender, learning'}],
     sk_lang:[{l:'Albanian, native'},{l:'English, C1'},{l:'French, B2'}],
-    resume:[{l:'Maniacard Advertising',go:'r_mani'},{l:'Studio Aleks',go:'r_studio'},{l:'Wedding videography',go:'r_wed'},{l:'Epoka University',go:'r_edu'},{l:'GDG Tirana 2026, 1st place'},{l:'Meta AI Hackathon 2026'},{l:'Presented at Future2Tech'},{l:'LinkedIn',url:'https://www.linkedin.com/in/aleks-lime-896673329/'}],
+    resume:[{l:'Maniacard Advertising',d:'Videographer and editor, 2025',go:'r_mani'},{l:'Studio Aleks',d:'Founder, events and weddings, 2023 to 2024',go:'r_studio'},{l:'Wedding videography',d:'Freelance in Korçë, 2017 to 2022',go:'r_wed'},{l:'Epoka University',d:'BSc Computer Engineering, 2024 to now',go:'r_edu'},{l:'GDG Tirana 2026, 1st place'},{l:'Meta AI Hackathon 2026'},{l:'Presented at Future2Tech'},{l:'LinkedIn',url:'https://www.linkedin.com/in/aleks-lime-896673329/'}],
     r_mani:[{l:'Videographer and editor'},{l:'Tirana, May to Oct 2025'},{l:'Concept to final delivery'},{l:'Shooting and colour grading'},{l:'Social, brand and corporate'},{l:'Clients',go:'r_clients'}],
     r_clients:[{l:'Ford'},{l:'Hyundai'},{l:'Chery'},{l:'MG'},{l:'AMG Energy'},{l:'iCharge'},{l:'DEKRA'},{l:'Di-Go'},{l:'Forvis Mazars'},{l:'Hasmaya'},{l:'Lesaffre'},{l:'Porto Nuovo'},{l:'Levanda, Corfu'},{l:'TBU University'},{l:'Spitali Katolik'},{l:'Xhangolli'}],
     r_studio:[{l:'Founder and videographer'},{l:'Korçë, 2023 to Oct 2024'},{l:'Founded with my father'},{l:'Weddings and concerts'},{l:'Birthdays and photoshoots'},{l:'Corporate work'},{l:'Client intake to final edit'}],
@@ -299,7 +300,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
     rows.forEach(function(r,k){
       var i=s+k,it=list[i];
       r.parentNode.style.visibility=it?'visible':'hidden';
-      if(it){r.textContent=it.l;r.dataset.i=i;r.setAttribute('aria-current',i===sel?'true':'false')}
+      if(it){r.textContent=it.l;if(it.d){var sb=document.createElement('span');sb.className='sub';sb.textContent=it.d;r.appendChild(sb)}r.dataset.i=i;r.setAttribute('aria-current',i===sel?'true':'false')}
     });
     upEl.style.visibility=s>0?'visible':'hidden';downEl.style.visibility=s+2<N?'visible':'hidden';
     orbTarget=(list[sel]&&list[sel].c)||ORB_DEF;
