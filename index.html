@@ -247,10 +247,10 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
 
   /* ---- sound ---- */
   function mk(n){var a=new Audio();a.preload='auto';a.addEventListener('error',function(){if(n==='boot'&&!a.fb){a.fb=1;a.src=BOOT_FALLBACK;return}a.bad=true});a.src=AUDIO[n];return a}
-  ['move','select','back'].forEach(function(n){try{files[n]=mk(n)}catch(e){}});
+  /* sfx are synthesized (no files) */
   try{logo=mk('logo');logo.volume=VOL.logo;amb=mk('ambience');amb.loop=true;amb.volume=VOL.ambience;boot=mk('boot');boot.volume=VOL.boot}catch(e){}
   function tone(f,t,d,v){if(muted||!ctx)return;var o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+t;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.09,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(ctx.destination);o.start(s);o.stop(s+d+.02)}
-  var synth={move:function(){tone(660,0,.07)},select:function(){tone(520,0,.1);tone(780,.09,.2)},back:function(){tone(440,0,.08);tone(330,.07,.16)}};
+  var synth={move:function(){tone(660,0,.07)},select:function(){tone(520,0,.08,.04);tone(780,.07,.14,.04)},back:function(){tone(440,0,.08);tone(330,.07,.16)}};
   function sfx(n){
     if(muted)return;var f=files[n];
     if(f&&!f.bad&&f.readyState>=2){try{f.pause();f.currentTime=0}catch(e){}f.volume=VOL[n];f.play().catch(function(){})}else synth[n]()
