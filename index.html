@@ -233,10 +233,18 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
       {l:'The One Who Left',c:[170,10,20],url:GH+'TheOneWhoLeft'},
       {l:'Sentry',c:function(t){return hsl(t*60)},url:GH+'Sentry'}
     ],
-    about:[{l:'Aleks Lime'},{l:'Computer engineering student'},{l:'Software developer'},{l:'Videographer'},{l:'Photographer'},{l:'Tirana, Albania'}],
-    skills:[{l:'Kotlin'},{l:'Python'},{l:'C and C++'},{l:'C# and Java'},{l:'JavaScript'},{l:'Android'},{l:'Godot'},{l:'Linux'},{l:'ESP32'},{l:'Premiere Pro'},{l:'After Effects'},{l:'Photoshop'}],
-    resume:[{l:'Computer Engineering'},{l:'GDG Tirana 2026, 1st place'},{l:'Meta AI Hackathon 2026'},{l:'Presented at Future2Tech'},{l:'Ford, Hyundai, Chery, MG'},{l:'LinkedIn',url:'https://www.linkedin.com/in/aleks-lime-896673329/'}],
-    contact:[{l:'GitHub',url:'https://github.com/alekslime'},{l:'LinkedIn',url:'https://www.linkedin.com/in/aleks-lime-896673329/'}],
+    about:[{l:'Aleks Lime'},{l:'Videographer and editor'},{l:'Computer engineering student'},{l:'Epoka University, second year'},{l:'Software developer'},{l:'Photographer'},{l:'Tirana, Albania'},{l:'Automotive, health, energy'}],
+    skills:[{l:'Code',go:'sk_code'},{l:'Video',go:'sk_video'},{l:'Languages',go:'sk_lang'}],
+    sk_code:[{l:'Kotlin'},{l:'Python'},{l:'C and C++'},{l:'C# and Java'},{l:'GDScript'},{l:'HTML, CSS and JavaScript'},{l:'Android'},{l:'Godot'},{l:'Linux'},{l:'ESP32'}],
+    sk_video:[{l:'Premiere Pro'},{l:'After Effects'},{l:'Photoshop'},{l:'Lightroom'},{l:'Blender, learning'}],
+    sk_lang:[{l:'Albanian, native'},{l:'English, C1'},{l:'French, B2'}],
+    resume:[{l:'Maniacard Advertising',go:'r_mani'},{l:'Studio Aleks',go:'r_studio'},{l:'Wedding videography',go:'r_wed'},{l:'Epoka University',go:'r_edu'},{l:'GDG Tirana 2026, 1st place'},{l:'Meta AI Hackathon 2026'},{l:'Presented at Future2Tech'},{l:'LinkedIn',url:'https://www.linkedin.com/in/aleks-lime-896673329/'}],
+    r_mani:[{l:'Videographer and editor'},{l:'Tirana, May to Oct 2025'},{l:'Concept to final delivery'},{l:'Shooting and colour grading'},{l:'Social, brand and corporate'},{l:'Clients',go:'r_clients'}],
+    r_clients:[{l:'Ford'},{l:'Hyundai'},{l:'Chery'},{l:'MG'},{l:'AMG Energy'},{l:'iCharge'},{l:'DEKRA'},{l:'Di-Go'},{l:'Forvis Mazars'},{l:'Hasmaya'},{l:'Lesaffre'},{l:'Porto Nuovo'},{l:'Levanda, Corfu'},{l:'TBU University'},{l:'Spitali Katolik'},{l:'Xhangolli'}],
+    r_studio:[{l:'Founder and videographer'},{l:'Korçë, 2023 to Oct 2024'},{l:'Founded with my father'},{l:'Weddings and concerts'},{l:'Birthdays and photoshoots'},{l:'Corporate work'},{l:'Client intake to final edit'}],
+    r_wed:[{l:'Freelance videographer'},{l:'Korçë, 2017 to 2022'},{l:'Family business since 2009'},{l:'Full day coverage'},{l:'Editing and delivery'}],
+    r_edu:[{l:'BSc Computer Engineering'},{l:'Epoka University, Tirana'},{l:'Oct 2024 to present'},{l:'Second year'},{l:'C and Data Structures'},{l:'Digital Design'}],
+    contact:[{l:'Email',url:'mailto:alekslime330@gmail.com'},{l:'GitHub',url:'https://github.com/alekslime'},{l:'LinkedIn',url:'https://www.linkedin.com/in/aleks-lime-896673329/'}],
     version:[{l:'Portfolio 1.0'},{l:'2026'},{l:'HTML, CSS and JavaScript'},{l:'A PlayStation 2 tribute'}]
   };
   function hsl(h){h=((h%360)+360)%360/60;var x=1-Math.abs(h%2-1),r=0,g=0,b=0;if(h<1){r=1;g=x}else if(h<2){r=x;g=1}else if(h<3){g=1;b=x}else if(h<4){g=x;b=1}else if(h<5){r=x;b=1}else{r=1;b=x}return[Math.round(r*255),Math.round(g*255),Math.round(b*255)]}
@@ -250,7 +258,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
   /* sfx are synthesized (no files) */
   try{logo=mk('logo');logo.volume=VOL.logo;amb=mk('ambience');amb.loop=true;amb.volume=VOL.ambience;boot=mk('boot');boot.volume=VOL.boot}catch(e){}
   function tone(f,t,d,v){if(muted||!ctx)return;var o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+t;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.09,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(ctx.destination);o.start(s);o.stop(s+d+.02)}
-  var synth={move:function(){tone(660,0,.07)},select:function(){tone(520,0,.08,.04);tone(780,.07,.14,.04)},back:function(){tone(440,0,.08);tone(330,.07,.16)}};
+  var synth={move:function(){tone(660,0,.07)},select:function(){tone(520,0,.09,.05)},back:function(){tone(440,0,.08);tone(330,.07,.16)}};
   function sfx(n){
     if(muted)return;var f=files[n];
     if(f&&!f.bad&&f.readyState>=2){try{f.pause();f.currentTime=0}catch(e){}f.volume=VOL[n];f.play().catch(function(){})}else synth[n]()
