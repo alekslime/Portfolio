@@ -331,12 +331,9 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
     c.globalCompositeOperation='destination-out';c.beginPath();c.arc(r,r,4,0,6.2832);c.fill()})();
   function readDisc(url){
     if(reading)return;reading=true;
-    try{discW=window.open('','_blank');if(discW)discW.opener=null}catch(e){discW=null}
     discEl.classList.remove('on');void discEl.offsetWidth;discEl.classList.add('on');
-    discT=setTimeout(function(){discEl.classList.remove('on');reading=false;
-      if(discW&&!discW.closed)discW.location.href=url;else window.open(url,'_blank','noopener');discW=null},1800)}
-  function stopDisc(close){clearTimeout(discT);discEl.classList.remove('on');reading=false;
-    if(close&&discW&&!discW.closed){try{discW.close()}catch(e){}}discW=null}
+    discT=setTimeout(function(){discEl.classList.remove('on');reading=false;window.open(url,'_blank','noopener')},1800)}
+  function stopDisc(){clearTimeout(discT);discEl.classList.remove('on');reading=false}
   function openItem(i){
     quiet();var it=list[i];if(!it)return;
     if(it.act==='replay'){sfx('select');if(window.replayIntro)window.replayIntro();return}
