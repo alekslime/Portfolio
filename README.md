@@ -1,6 +1,6 @@
 # Aleks Lime – Portfolio
 
-My personal portfolio, built as a tribute to the PlayStation 2 startup and system browser. It opens with a recreation of the PS2 boot animation, then drops into a two-line menu with orbiting lights where you can browse my projects, resume, skills and contact details.
+My personal portfolio, built as a tribute to the PlayStation 2 startup and system browser. It opens with a recreation of the PS2 boot animation, then drops into a two-line menu with orbiting lights where you can browse my projects, showroom, resume, skills and contact details.
 
 The orbs are also a clock: seven of them, one per day of the week, that merge and separate as the seconds pass and gather where the hour hand points.
 
@@ -15,6 +15,7 @@ Plain HTML, CSS and JavaScript in a single `index.html`, with no build step and 
 ## Files
 
 - `index.html` – the whole site
+- `media/` – project previews and showroom photos (see `media/README.txt`)
 - `audio/` – startup, logo, menu ambience and select sounds (see `audio/README.txt`)
 - `font/` – the original font file
 
