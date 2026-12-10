@@ -118,7 +118,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 /* ---------- PS2 menu ---------- */
 body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe UI',Arial,sans-serif}
 .menu{position:fixed;inset:0;background:#000;overflow:hidden}
-.menu:before{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 .0625rem,transparent .0625rem .1875rem),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+.menu:before{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
 .menu:after{content:"";position:absolute;inset:-50%;z-index:8;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(4) infinite}
 #orb-cv{filter:blur(.0375rem)}
 .stage{animation:flick 7s infinite}
