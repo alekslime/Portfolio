@@ -211,8 +211,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
     timer=setTimeout(end,12100);if(window.onIntroStart)window.onIntroStart();
   }
   window.replayIntro=start;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.addEventListener('DOMContentLoaded',function(){if(reduce){intro.classList.remove('play');end()}else start()});
+  document.addEventListener('DOMContentLoaded',function(){start()});
 })();
 </script>
 <script>
