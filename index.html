@@ -69,7 +69,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 #intro.done #skip,#intro.gated #skip{display:none}
 /* ---------- Power-on gate: plain text on plain black (the click that unlocks sound) ---------- */
 #intro.gated:before,#intro.gated:after,#intro.gated .haze{display:none}
-#gate{position:absolute;z-index:258;left:50%;top:50%;transform:translate(-50%,-50%);background:none;border:0;padding:1.5rem 2rem;margin:0;font:inherit;font-size:1.25rem;letter-spacing:.4em;text-transform:uppercase;white-space:nowrap;color:#8a90a8;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:gin 1.4s ease .2s both,gtxt 2.4s ease-in-out 1.6s infinite}
+#gate{position:absolute;z-index:258;left:50%;top:50%;transform:translate(-50%,-50%);background:none;border:0;padding:1.5rem 2rem;margin:0;font:inherit;font-size:clamp(1.6rem,3.2vw,2.4rem);letter-spacing:normal;text-transform:none;white-space:nowrap;color:#9aa3c9;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:gin 1.4s ease .2s both,gtxt 2.4s ease-in-out 1.6s infinite}
 #gate:hover,#gate:focus-visible{color:#fff;animation:gin 1.4s ease .2s both}
 #gate:focus-visible{outline:.125rem solid #5fb4ff;outline-offset:.2rem}
 #gate.on{color:#fff;animation:none}
