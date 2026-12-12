@@ -67,27 +67,16 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Eurostile','Micr
 #skip{position:fixed;right:max(1rem,env(safe-area-inset-right,0rem));bottom:max(1rem,env(safe-area-inset-bottom,0rem));z-index:300;font:inherit;color:#cfd6ff;background:rgba(20,24,50,.7);border:.0625rem solid rgba(140,147,179,.5);padding:.5rem 1rem;border-radius:.375rem;cursor:pointer}
 #skip:hover,#skip:focus-visible{background:rgba(60,70,130,.8);outline:.125rem solid #5fb4ff}
 #intro.done #skip,#intro.gated #skip{display:none}
-/* ---------- Power-on gate (the click that unlocks sound) ---------- */
-#gate{position:absolute;z-index:258;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1.1rem;background:none;border:0;padding:1rem;margin:0;font:inherit;color:#9aa3c9;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:gin 1.4s ease .2s both}
-#gate svg{width:clamp(10rem,30vw,16rem);height:auto;display:block;overflow:visible}
-#gate .plate{filter:drop-shadow(0 0 1.2rem rgba(60,90,220,.25))}
-#gate .halo{fill:none;stroke:#5fb4ff;stroke-width:2;opacity:.25;animation:ghalo 2.6s ease-in-out infinite}
-#gate .cap{transform-origin:120px 66px;transition:transform .12s ease,filter .2s ease}
-#gate .icon{transition:stroke .2s ease,filter .2s ease}
-#gate .led{fill:#e0231d;filter:drop-shadow(0 0 .35rem #ff2a20);animation:gled 2.2s ease-in-out infinite;transition:fill .25s ease,filter .25s ease}
-#gate .lbl{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;opacity:.55;transition:opacity .3s ease}
-#gate:hover .halo,#gate:focus-visible .halo{opacity:.8}
-#gate:hover .icon,#gate:focus-visible .icon{stroke:#fff;filter:drop-shadow(0 0 .3rem #5fb4ff)}
-#gate:focus-visible{outline:.125rem solid #5fb4ff;outline-offset:.4rem;border-radius:1rem}
-#gate:active .cap,#gate.on .cap{transform:scale(.93)}
-#gate.on .led{fill:#27e05a;filter:drop-shadow(0 0 .5rem #2dff68);animation:none}
-#gate.on .halo{animation:none;opacity:.9;stroke:#2dff68}
-#gate.on .lbl{opacity:0}
+/* ---------- Power-on gate: plain text on plain black (the click that unlocks sound) ---------- */
+#intro.gated:before,#intro.gated:after,#intro.gated .haze{display:none}
+#gate{position:absolute;z-index:258;left:50%;top:50%;transform:translate(-50%,-50%);background:none;border:0;padding:1.5rem 2rem;margin:0;font:inherit;font-size:1.25rem;letter-spacing:.4em;text-transform:uppercase;white-space:nowrap;color:#8a90a8;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:gin 1.4s ease .2s both,gtxt 2.4s ease-in-out 1.6s infinite}
+#gate:hover,#gate:focus-visible{color:#fff;animation:gin 1.4s ease .2s both}
+#gate:focus-visible{outline:.125rem solid #5fb4ff;outline-offset:.2rem}
+#gate.on{color:#fff;animation:none}
 #gate.off{opacity:0;pointer-events:none;transition:opacity .7s ease}
 @keyframes gin{from{opacity:0}to{opacity:1}}
-@keyframes ghalo{0%,100%{opacity:.15}50%{opacity:.55}}
-@keyframes gled{0%,100%{opacity:.45}50%{opacity:1}}
-@media (prefers-reduced-motion: reduce){#gate .halo,#gate .led{animation:none}#gate .halo{opacity:.4}}
+@keyframes gtxt{0%,100%{opacity:.4}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){#gate{animation:gin 1.4s ease .2s both}}
 
 
 /* ---------- Intro: analog imperfections ---------- */
@@ -193,20 +182,7 @@ body{background:#000;color:#bfc4d4;font-family:'Eurostile','Microgramma','Segoe 
   </div>
   <div class="titles"><p class="copyright">Sony Computer Entertainment</p><p class="branding">Aleks Lime<span class="is-small">®</span>&nbsp;</p></div>
   <div class="haze"></div>
-  <button id="gate" type="button" aria-label="Power on">
-    <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2036"/><stop offset="1" stop-color="#080a15"/></linearGradient>
-        <radialGradient id="gb" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#2d365e"/><stop offset="1" stop-color="#0c0f1f"/></radialGradient>
-      </defs>
-      <rect class="plate" x="2" y="2" width="236" height="146" rx="16" fill="url(#gp)" stroke="rgba(140,147,179,.4)" stroke-width="1.5"/>
-      <circle class="halo" cx="120" cy="66" r="46"/>
-      <circle class="cap" cx="120" cy="66" r="36" fill="url(#gb)" stroke="rgba(160,175,255,.55)" stroke-width="2"/>
-      <path class="icon" d="M120 42V64M105.9 49.1A22 22 0 1 0 134.1 49.1" fill="none" stroke="#cfd6ff" stroke-width="4" stroke-linecap="round"/>
-      <circle class="led" cx="120" cy="126" r="5"/>
-    </svg>
-    <span class="lbl">Power</span>
-  </button>
+  <button id="gate" type="button">Power on</button>
 </div>
 
 <div class="menu" id="menu">
